@@ -1,0 +1,36 @@
+java-web-app-project/
+├── src/
+│   └── main/
+│       ├── java/
+│       │   └── com/
+│       │       └── laulain/
+│       │           └── webapp/
+│       │               ├── HelloServlet.java
+│       │               └── HealthCheckServlet.java
+│       ├── webapp/
+│       │   ├── WEB-INF/
+│       │   │   └── web.xml
+│       │   └── index.jsp
+│       └── resources/
+├── pom.xml
+├── Dockerfile
+├── .dockerignore
+├── Jenkinsfile
+├── kubernetes/
+│   ├── deployment.yaml
+│   ├── service.yaml
+│   └── ingress.yaml
+├── terraform/
+│   ├── main.tf
+│   ├── variables.tf
+│   ├── outputs.tf
+│   ├── eks.tf
+│   ├── alb.tf
+│   ├── route53.tf
+│   ├── iam.tf
+│   └── terraform.tfvars.example
+├── scripts/
+│   ├── build.sh
+│   └── deploy.sh
+├── README.md
+└── .gitignore

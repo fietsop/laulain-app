@@ -1,0 +1,75 @@
+# AWS Configuration
+aws_region  = "us-east-1"
+environment = "production"
+project_name = "laulain"
+
+# Existing VPC Configuration
+# REQUIRED: Replace these with your actual VPC details
+vpc_id   = "vpc-xxxxxxxxxxxxxxxxx"  # Your existing VPC ID
+vpc_cidr = "10.0.0.0/16"            # Your VPC CIDR block
+
+# Subnet IDs - Replace with your actual subnet IDs
+# These should be in different availability zones for high availability
+private_subnet_ids = [
+  "subnet-xxxxxxxxxxxxxxxxx",  # Private subnet 1 (e.g., us-east-1a)
+  "subnet-yyyyyyyyyyyyyyyyy",  # Private subnet 2 (e.g., us-east-1b)
+  "subnet-zzzzzzzzzzzzzzzzz"   # Private subnet 3 (e.g., us-east-1c)
+]
+
+public_subnet_ids = [
+  "subnet-aaaaaaaaaaaaaaaaa",  # Public subnet 1 (e.g., us-east-1a)
+  "subnet-bbbbbbbbbbbbbbbbb",  # Public subnet 2 (e.g., us-east-1b)
+  "subnet-ccccccccccccccccc"   # Public subnet 3 (e.g., us-east-1c)
+]
+
+# EKS Configuration
+eks_version        = "1.29"
+node_instance_types = ["t3.medium"]
+node_desired_size  = 3
+node_min_size      = 2
+node_max_size      = 6
+node_disk_size     = 30
+
+# Route53 & Domain Configuration
+# REQUIRED: Replace with your actual domain
+domain_name      = "yourdomain.com"        # Your domain name
+subdomain        = "app"                    # Subdomain for the app (app.yourdomain.com)
+route53_zone_id  = ""                       # Leave empty to auto-discover, or provide your hosted zone ID
+
+# SSL/TLS Configuration
+enable_ssl           = true
+acm_certificate_arn  = ""  # Leave empty to create new certificate, or provide existing ACM cert ARN
+
+# Jenkins Configuration
+# REQUIRED: Replace with your Jenkins server's private IP
+jenkins_server_ip = "10.0.1.100"  # Private IP of your Ubuntu Jenkins server
+
+# ECR Configuration
+ecr_repository_name      = "laulain-web-app"
+ecr_image_tag_mutability = "MUTABLE"
+ecr_scan_on_push         = true
+
+# Feature Flags
+enable_cluster_autoscaler        = true
+enable_metrics_server            = true
+enable_aws_load_balancer_controller = true
+enable_external_dns              = true
+
+# Security Configuration
+allowed_cidr_blocks = ["0.0.0.0/0"]  # Restrict this in production to specific IPs
+
+# EKS API Endpoint Access
+enable_private_endpoint = true
+enable_public_endpoint  = true
+public_access_cidrs     = ["0.0.0.0/0"]  # Restrict this in production
+
+# ALB Configuration
+enable_alb_access_logs  = false
+alb_access_logs_bucket  = ""  # S3 bucket name for ALB logs (if enabled)
+
+# Additional Tags
+additional_tags = {
+  Owner      = "Alain-Foryim"
+  CostCenter = "Engineering"
+  Backup     = "true"
+}

@@ -1,0 +1,75 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: laulain-web-app-ingress
+  namespace: production
+  labels:
+    app: laulain-web-app
+  annotations:
+    # AWS Load Balancer Controller annotations
+    kubernetes.io/ingress.class: alb
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}, {"HTTPS": 443}]'
+    alb.ingress.kubernetes.io/ssl-redirect: '443'
+    
+    # Health check settings
+    alb.ingress.kubernetes.io/healthcheck-path: /health/live
+    alb.ingress.kubernetes.io/healthcheck-interval-seconds: '30'
+    alb.ingress.kubernetes.io/healthcheck-timeout-seconds: '5'
+    alb.ingress.kubernetes.io/healthy-threshold-count: '2'
+    alb.ingress.kubernetes.io/unhealthy-threshold-count: '3'
+    
+    # SSL/TLS Certificate - UPDATE THIS WITH YOUR ACM CERTIFICATE ARN
+    alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:us-east-1:123456789012:certificate/your-certificate-id
+    
+    # Tags for the ALB
+    alb.ingress.kubernetes.io/tags: Environment=production,Application=laulain-web-app,ManagedBy=kubernetes
+    
+    # ALB attributes
+    alb.ingress.kubernetes.io/load-balancer-attributes: |
+      idle_timeout.timeout_seconds=60,
+      deletion_protection.enabled=false,
+      routing.http2.enabled=true,
+      access_logs.s3.enabled=false
+    
+    # Security settings
+    alb.ingress.kubernetes.io/security-groups: sg-xxxxxxxxxxxxxxxxx  # UPDATE THIS
+    alb.ingress.kubernetes.io/subnets: subnet-xxxxx,subnet-yyyyy,subnet-zzzzz  # UPDATE THIS with your public subnets
+    
+    # Backend protocol
+    alb.ingress.kubernetes.io/backend-protocol: HTTP
+    
+    # Load balancing algorithm
+    alb.ingress.kubernetes.io/target-group-attributes: |
+      stickiness.enabled=true,
+      stickiness.lb_cookie.duration_seconds=86400,
+      deregistration_delay.timeout_seconds=30,
+      load_balancing.algorithm.type=least_outstanding_requests
+    
+spec:
+  ingressClassName: alb
+  rules:
+  # UPDATE THIS with your actual domain
+  - host: app.yourdomain.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: laulain-web-app
+            port:
+              number: 80
+  
+  # Optional: Add additional hosts/domains
+  # - host: www.yourdomain.com
+  #   http:
+  #     paths:
+  #     - path: /
+  #       pathType: Prefix
+  #       backend:
+  #         service:
+  #           name: laulain-web-app
+  #           port:
+  #             number: 80
